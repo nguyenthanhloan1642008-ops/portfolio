@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanh Loan.folio | Digital Portfolio - ULIS VNU</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lavender: '#C6B8FF',
+            blossom: '#FFC6E7',
+            skypastel: '#BFD8FF',
+            ink: '#2E2A5E',
+            inksoft: '#555082',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --lavender: #C6B8FF;
+      --blossom: #FFC6E7;
+      --sky: #BFD8FF;
+      --ink: #2E2A5E;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #2E2A5E;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(198, 184, 255, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(255, 198, 231, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(191, 216, 255, 0.48) 0%, transparent 52%),
+        linear-gradient(135deg, #fbfaff 0%, #fff7fc 50%, #f4f8ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Reading Progress Bar */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #C6B8FF, #FFC6E7, #BFD8FF);
+      z-index: 9999;
+      transition: width 0.12s ease-out;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 32px rgba(46, 42, 94, 0.06);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(198, 184, 255, 0.95);
+      box-shadow: 0 14px 38px rgba(198, 184, 255, 0.32), 0 0 22px rgba(255, 198, 231, 0.35);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Floating Header Pill */
+    .floating-nav {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 30px rgba(46, 42, 94, 0.08);
+    }
+
+    /* Solid Opaque Dropdown Menu (Requirement 2) */
+    .dropdown-panel {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 18px 42px rgba(46, 42, 94, 0.16), 0 4px 12px rgba(198, 184, 255, 0.28);
+      border: 1px solid rgba(198, 184, 255, 0.6);
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dropdown-group:hover .dropdown-panel,
+    .dropdown-group:focus-within .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* SPA View Transition */
+    .spa-view {
+      display: none;
+      animation: viewFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .spa-view.active {
+      display: block;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll Reveal */
+    /* Cherry Blossom Petals Canvas Layer */
+    #sakura-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sakura-petal {
+      position: absolute;
+      top: -30px;
+      background: linear-gradient(135deg, #ffd6ee 0%, #ffc6e7 65%, #f5b2da 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.72;
+      pointer-events: none;
+      animation: fallSway linear infinite;
+    }
+
+    @keyframes fallSway {
+      0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg) scale(1);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.75;
+      }
+      50% {
+        transform: translate3d(45px, 50vh, 0) rotate(180deg) scale(0.95);
+      }
+      88% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translate3d(-25px, 106vh, 0) rotate(360deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    /* Hero Section with hero-bg.gif */
+    .hero-banner {
+      background-image: url('hero-bg.gif');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .hero-overlay {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.84) 0%,
+        rgba(247, 243, 255, 0.80) 50%,
+        rgba(255, 242, 250, 0.84) 100%
+      );
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    /* Polaroid & Washi Tape Styling */
+    .polaroid-card {
+      background: #ffffff;
+      padding: 14px 14px 20px 14px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(46, 42, 94, 0.1), 0 2px 6px rgba(198, 184, 255, 0.25);
+      border: 1px solid rgba(198, 184, 255, 0.35);
+      position: relative;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+      cursor: pointer;
+    }
+
+    .polaroid-tilt-left {
+      transform: rotate(-1.6deg);
+    }
+
+    .polaroid-tilt-right {
+      transform: rotate(1.6deg);
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.04) translateY(-4px);
+      box-shadow: 0 18px 36px rgba(198, 184, 255, 0.42), 0 0 20px rgba(255, 198, 231, 0.45);
+      z-index: 10;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 96px;
+      height: 24px;
+      border-radius: 3px;
+      opacity: 0.85;
+      box-shadow: 0 2px 6px rgba(46, 42, 94, 0.08);
+      pointer-events: none;
+    }
+
+    .washi-lavender {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(198, 184, 255, 0.85),
+        rgba(198, 184, 255, 0.85) 8px,
+        rgba(218, 208, 255, 0.85) 8px,
+        rgba(218, 208, 255, 0.85) 16px
+      );
+    }
+
+    .washi-pink {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 198, 231, 0.88),
+        rgba(255, 198, 231, 0.88) 8px,
+        rgba(255, 220, 240, 0.88) 8px,
+        rgba(255, 220, 240, 0.88) 16px
+      );
+      transform: translateX(-50%) rotate(2.5deg);
+    }
+
+    /* Active Navigation Pill */
+    .nav-btn.active {
+      background: linear-gradient(135deg, #C6B8FF 0%, #FFC6E7 100%);
+      color: #2E2A5E;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(198, 184, 255, 0.45);
+    }
+
+    :root{--violet:#6F5CD0;--ivory:#FFF7FB}
+    body{background-color:var(--ivory)}
+    header{z-index:100!important}
+    .dropdown-group::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+    .dropdown-panel{z-index:200;background:#fff!important}
+    .glass-card:hover{box-shadow:0 14px 38px rgba(198,184,255,.38),0 0 0 1px rgba(111,92,208,.25),0 0 26px rgba(255,198,231,.5)}
+    .twinkle{position:absolute;pointer-events:none;color:#fff;animation:tw 4s ease-in-out infinite}
+    @keyframes tw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+    .mote{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff,rgba(198,184,255,.0) 70%);animation:mt linear infinite}
+    @keyframes mt{from{transform:translateY(0);opacity:0}20%{opacity:.8}to{transform:translateY(-90vh);opacity:0}}
+    .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.7);transform:scale(0);animation:rp .6s ease-out;pointer-events:none}
+    @keyframes rp{to{transform:scale(3);opacity:0}}
+    button,.btn-r{position:relative;overflow:hidden}
+    button:active{transform:scale(.97)}
+    .grad-num{background:linear-gradient(135deg,#6F5CD0,#d16ba5);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .bar-fill{width:0;transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+    .retro-win{position:absolute;right:16px;bottom:14px;width:190px;background:#fff;border:2px solid #6F5CD0;border-radius:10px;box-shadow:4px 4px 0 rgba(111,92,208,.35);text-align:left;z-index:2}
+    @media(max-width:640px){.retro-win{position:relative;right:auto;bottom:auto;margin:22px auto 0}}
+    .retro-bar{background:linear-gradient(90deg,#C6B8FF,#FFC6E7);padding:3px 8px;font-size:10px;font-weight:700;color:#2E2A5E;display:flex;justify-content:space-between;border-radius:7px 7px 0 0}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+    .count-pop{animation:pop .9s cubic-bezier(.34,1.8,.5,1)}
+    @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.28)}100%{transform:scale(1)}}
+    #cursor-fx,#rain-fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+    #cursor-fx{z-index:9998}#rain-fx{z-index:9997}
+    .spk{position:absolute;font-size:12px;line-height:1;animation:spk .8s ease-out forwards}
+    @keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(120deg);opacity:0}}
+    .rain{position:absolute;top:-40px;animation:rainfall linear forwards}
+    @keyframes rainfall{to{transform:translate(var(--sx),110vh) rotate(var(--rot))}}
+    #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:9999;background:#fff;border:1px solid #C6B8FF;color:#2E2A5E;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(111,92,208,.25);font-weight:600;font-size:13px;transition:.4s;max-width:92vw;text-align:center}
+    #toast.show{opacity:1;transform:translate(-50%,0)}
+
+    /* Smooth scroll reveal: uses `translate` so it never fights tilt/hover transforms */
+    .reveal{opacity:0;translate:0 28px;
+      transition:opacity .75s cubic-bezier(.22,1,.36,1) var(--d,0s),
+                 translate .75s cubic-bezier(.22,1,.36,1) var(--d,0s),
+                 transform .38s cubic-bezier(.22,1,.36,1),
+                 box-shadow .35s ease,border-color .35s ease,background-color .3s ease}
+    .reveal.visible{opacity:1;translate:0 0}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none}}
+
+    .shimmer-title{background:linear-gradient(100deg,#6F5CD0 0%,#c44d93 35%,#8a72e8 55%,#d16ba5 75%,#6F5CD0 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 7s linear infinite;filter:drop-shadow(0 2px 10px rgba(255,255,255,.9))}
+    @keyframes shim{to{background-position:-220% 0}}
+    .caret{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-.15em;background:#6F5CD0;animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .fbadge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#2E2A5E;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 22px rgba(111,92,208,.18),0 0 14px rgba(255,198,231,.45);animation:bob 5s ease-in-out infinite}
+    .fbadge:nth-child(2){animation-delay:-1.7s}.fbadge:nth-child(3){animation-delay:-3.3s}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    @media(min-width:768px){.fbadge{position:absolute;z-index:2}.fbadge:nth-child(1){top:18px;left:76px}.fbadge:nth-child(2){top:18px;right:92px}.fbadge:nth-child(3){bottom:20px;left:30px}}
+    @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+    .glow-border::before{content:"";position:absolute;inset:-2px;border-radius:26px;padding:2px;pointer-events:none;background:conic-gradient(from var(--ang),#C6B8FF,#FFC6E7,#BFD8FF,#6F5CD0,#FFC6E7,#C6B8FF);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;filter:drop-shadow(0 0 6px rgba(198,184,255,.7))}
+    @keyframes spin{to{--ang:360deg}}
+
+    .logo-port{font-style:italic;padding-right:.08em;background:linear-gradient(90deg,#8a72e8,#d16ba5);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .logo-glow{animation:breathe 4.5s ease-in-out infinite}
+    @keyframes breathe{0%,100%{box-shadow:0 0 6px 1px rgba(198,184,255,.45),0 0 0 0 rgba(255,198,231,0)}50%{box-shadow:0 0 16px 4px rgba(198,184,255,.65),0 0 24px 8px rgba(255,198,231,.5)}}
+    .logo-flower{scale:1;transition:scale .6s cubic-bezier(.34,1.56,.64,1);will-change:rotate}
+    .group:hover .logo-flower,.group:focus-visible .logo-flower{scale:1.18}
+
+    .bar-fill{position:relative;overflow:hidden;transition:width 1.5s cubic-bezier(.22,1,.36,1)}
+    .bar-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%);transform:translateX(-100%);animation:shimmer 2.6s ease-in-out infinite}
+    @keyframes shimmer{to{transform:translateX(100%)}}
+    .pct{font-variant-numeric:tabular-nums}
+    .fb-chip[aria-pressed="true"]{background:linear-gradient(90deg,#C6B8FF,#FFC6E7);border-color:#6F5CD0;box-shadow:0 0 14px rgba(198,184,255,.7)}
+    .fb-chip:hover{transform:translateY(-2px)}
+
+    .lf-btn{padding:8px 18px;border-radius:999px;font-size:13px;font-weight:600;color:#2E2A5E;background:rgba(255,255,255,.85);border:1px solid #C6B8FF;transition:all .3s cubic-bezier(.22,1,.36,1)}
+    .lf-btn:hover{transform:translateY(-2px);background:rgba(198,184,255,.3)}
+    .lf-btn[aria-pressed="true"]{background:linear-gradient(90deg,#C6B8FF,#FFC6E7);border-color:#6F5CD0;box-shadow:0 0 14px rgba(198,184,255,.7)}
+    .f-out{opacity:0!important;scale:.95;transition-duration:.25s!important;transition-delay:0s!important}
+    .washi{position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;rotate:-3deg;border-radius:3px;pointer-events:none;box-shadow:0 2px 6px rgba(111,92,208,.15);background:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px),rgba(198,184,255,.75)}
+    .washi.pink{rotate:2.5deg;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px),rgba(255,198,231,.85)}
+    .done-badge{position:absolute;top:18px;right:16px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.9)}
+    .done-badge.mint{background:#D3F5E8;color:#1f6b55}
+    .done-badge.lilac{background:#E6DFFF;color:#4b3aa6}
+    .project-card:hover{box-shadow:0 16px 40px rgba(198,184,255,.5),0 0 0 1.5px rgba(198,184,255,.9),0 0 28px rgba(255,198,231,.6)}
+    @media(hover:hover){.cta-pdf{opacity:0;translate:0 6px;transition:opacity .35s ease,translate .35s cubic-bezier(.22,1,.36,1)}.project-card:hover .cta-pdf{opacity:1;translate:0 0}}
+  </style>
+</head>
+<body class="antialiased selection:bg-blossom selection:text-ink">
+
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress"></div>
+  <div id="cursor-fx" aria-hidden="true"></div><div id="rain-fx" aria-hidden="true"></div><div id="toast" role="status"></div>
+
+  <!-- Falling Cherry Blossom Petals Background -->
+  <div id="sakura-container" aria-hidden="true"></div>
+
+  <!-- Floating Header Pill -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6">
+    <nav class="floating-nav max-w-5xl mx-auto rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Left: Cherry Blossom SVG + Brand Name -->
+      <button onclick="switchTab('about')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="logo-glow w-10 h-10 rounded-full bg-gradient-to-br from-blossom/60 via-lavender/50 to-skypastel/60 flex items-center justify-center border border-white shadow-sm group-hover:scale-105 transition-transform">
+          <!-- 5-petal Cherry Blossom SVG -->
+          <svg id="logo-flower" class="logo-flower w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(32,32)">
+              <path d="M0,-4 C-6,-14 -10,-24 0,-28 C10,-24 6,-14 0,-4 Z" fill="#FFC6E7" stroke="#2E2A5E" stroke-width="1.5" transform="rotate(0)"/>
+              <path d="M0,-4 C-6,-14 -10,-24 0,-28 C10,-24 6,-14 0,-4 Z" fill="#FFD6EE" stroke="#2E2A5E" stroke-width="1.5" transform="rotate(72)"/>
+              <path d="M0,-4 C-6,-14 -10,-24 0,-28 C10,-24 6,-14 0,-4 Z" fill="#FFC6E7" stroke="#2E2A5E" stroke-width="1.5" transform="rotate(144)"/>
+              <path d="M0,-4 C-6,-14 -10,-24 0,-28 C10,-24 6,-14 0,-4 Z" fill="#FFD6EE" stroke="#2E2A5E" stroke-width="1.5" transform="rotate(216)"/>
+              <path d="M0,-4 C-6,-14 -10,-24 0,-28 C10,-24 6,-14 0,-4 Z" fill="#FFC6E7" stroke="#2E2A5E" stroke-width="1.5" transform="rotate(288)"/>
+              <circle cx="0" cy="0" r="4.5" fill="#C6B8FF" stroke="#2E2A5E" stroke-width="1.4"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif font-bold text-lg sm:text-2xl tracking-tight text-ink block leading-none whitespace-nowrap">
+            personal <span class="logo-port">portfolio</span>
+          </span>
+          <span class="text-[11px] font-medium tracking-wider uppercase text-inksoft block mt-0.5">
+            VNU1001 QHF11 • ULIS
+          </span>
+        </div>
+      </button>
+
+      <!-- Right: Navigation Links -->
+      <div class="flex items-center gap-1 sm:gap-2">
+        <button id="nav-about" onclick="switchTab('about')" class="nav-btn active px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ink transition-all hover:bg-lavender/30">
+          1. Giới thiệu
+        </button>
+
+        <!-- Dropdown for 2. Dự án -->
+        <div class="relative dropdown-group">
+          <button id="nav-projects" onclick="switchTab('projects')" class="nav-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ink transition-all hover:bg-lavender/30 flex items-center gap-1">
+            <span>2. Dự án</span>
+            <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- Solid White Opaque Dropdown Panel (z-50) -->
+          <div class="dropdown-panel absolute right-0 sm:left-0 mt-2.5 w-72 rounded-2xl p-2 z-50">
+            <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-inksoft border-b border-lavender/40 mb-1">
+              Danh mục 6 bài thực hành
+            </div>
+            <button onclick="openLessonDetail(1)" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-ink hover:bg-lavender/30 transition flex items-start gap-2">
+              <span class="font-bold text-[#6c54d4] shrink-0">Bài 1:</span>
+              <span>Máy tính và các thiết bị ngoại vi</span>
+            </button>
+            <button onclick="openLessonDetail(2)" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-ink hover:bg-blossom/35 transition flex items-start gap-2">
+              <span class="font-bold text-[#c44d93] shrink-0">Bài 2:</span>
+              <span>Khai thác dữ liệu và thông tin</span>
+            </button>
+            <button onclick="openLessonDetail(3)" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-ink hover:bg-skypastel/45 transition flex items-start gap-2">
+              <span class="font-bold text-[#3c6eb4] shrink-0">Bài 3:</span>
+              <span>Tổng quan về trí tuệ nhân tạo</span>
+            </button>
+            <button onclick="openLessonDetail(4)" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-ink hover:bg-lavender/30 transition flex items-start gap-2">
+              <span class="font-bold text-[#6c54d4] shrink-0">Bài 4:</span>
+              <span>Giao tiếp và hợp tác trong môi trường số</span>
+            </button>
+            <button onclick="openLessonDetail(5)" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-ink hover:bg-blossom/35 transition flex items-start gap-2">
+              <span class="font-bold text-[#c44d93] shrink-0">Bài 5:</span>
+              <span>Sáng tạo nội dung số</span>
+            </button>
+            <button onclick="openLessonDetail(6)" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-ink hover:bg-skypastel/45 transition flex items-start gap-2">
+              <span class="font-bold text-[#3c6eb4] shrink-0">Bài 6:</span>
+              <span>An toàn và liêm chính học thuật trong môi trường số</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="nav-summary" onclick="switchTab('summary')" class="nav-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ink transition-all hover:bg-lavender/30">
+          3. Tổng kết
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-16">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: TRANG GIỚI THIỆU (HOME)                                       -->
+    <!-- ===================================================================== -->
+    <section id="view-about" class="spa-view active space-y-10">
+
+      <!-- Hero Banner with hero-bg.gif & Milky/Pastel Overlay -->
+      <div class="hero-banner rounded-3xl overflow-hidden shadow-xl border border-white/90 reveal">
+        <div class="hero-overlay px-6 py-12 sm:px-12 sm:py-16 text-center relative">
+          <!-- Decorative Sparkle Sticker Top-Left -->
+          <svg class="w-9 h-9 absolute top-5 left-6 text-[#8a72e8] opacity-80" viewBox="0 0 36 36" fill="none">
+            <path d="M18 2L21.2 14.8L34 18L21.2 21.2L18 34L14.8 21.2L2 18L14.8 14.8L18 2Z" stroke="currentColor" stroke-width="1.6" fill="rgba(198,184,255,0.35)"/>
+          </svg>
+          <!-- Decorative Cloud Sticker Top-Right -->
+          <svg class="w-12 h-9 absolute top-6 right-7 text-[#d16ba5] opacity-80" viewBox="0 0 48 36" fill="none">
+            <path d="M13 28H35C39.4 28 43 24.4 43 20C43 15.9 39.9 12.5 35.9 12.1C34.5 7.4 30.2 4 25 4C19.3 4 14.6 8.1 13.8 13.6C9.9 14.3 7 17.7 7 21.8C7 25.2 9.7 28 13 28Z" stroke="currentColor" stroke-width="1.6" fill="rgba(255,198,231,0.35)"/>
+          </svg>
+
+                    <div class="flex flex-wrap justify-center gap-2 mb-5 md:contents">
+            <span class="fbadge">✨ Sư phạm tiếng Anh</span><span class="fbadge">🤖 Ứng dụng AI</span><span class="fbadge">🌸 ULIS - VNU</span>
+          </div>
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-white/85 border border-lavender text-ink shadow-sm mb-5">
+            <span class="w-2 h-2 rounded-full bg-[#9b84f7]"></span>
+            MY JOURNEY • DIGITAL PORTFOLIO
+          </span>
+
+          <h1 class="shimmer-title font-serif font-bold text-4xl sm:text-5xl md:text-6xl leading-tight mb-4">
+            Hành Trình Khám Phá<br class="hidden sm:inline" /> Công Nghệ Số &amp; Trí Tuệ Nhân Tạo
+          </h1>
+          <p class="font-serif italic text-lg sm:text-2xl text-[#6F5CD0] max-w-2xl mx-auto mb-5 min-h-[3.4rem] sm:min-h-[4rem]"><span id="typing-sub" data-text="Hành trình làm chủ công nghệ số &amp; trí tuệ nhân tạo của sinh viên ULIS">Hành trình làm chủ công nghệ số &amp; trí tuệ nhân tạo của sinh viên ULIS</span><span class="caret" aria-hidden="true"></span></p>
+
+          <p class="max-w-2xl mx-auto text-sm sm:text-base text-ink/90 font-medium leading-relaxed mb-8">
+            Học phần: <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (VNU1001)</strong> — Nơi lưu giữ dấu ấn tư duy, kỹ năng thực hành và sáng tạo nội dung số của sinh viên ULIS.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3.5">
+            <button onclick="switchTab('projects')" class="px-6 py-3 rounded-full font-semibold text-sm text-ink bg-gradient-to-r from-lavender via-blossom to-skypastel shadow-md hover:shadow-lg hover:scale-[1.02] transition-all">
+              Explore My Journey →
+            </button>
+            <button onclick="switchTab('summary')" class="px-6 py-3 rounded-full font-semibold text-sm text-ink bg-white/90 border border-lavender/80 hover:bg-white shadow-sm transition-all">
+              Xem Tổng kết &amp; Khoảnh khắc
+            </button>
+          </div>
+          <span class="twinkle" style="top:30%;left:12%">✦</span><span class="twinkle" style="top:60%;right:10%;animation-delay:1.2s">✧</span>
+          <div class="retro-win"><div class="retro-bar"><span>dream.exe</span><span>_ ▢ ✕</span></div><p class="px-3 py-2.5 text-xs font-semibold text-ink">✦ Welcome to your dream</p></div>
+        </div>
+      </div>
+
+      <!-- Profile Card (avatar.jpg + Academic Info from NotebookLM) -->
+      <div class="glass-card glow-border rounded-3xl p-6 sm:p-10 relative reveal">
+        <!-- Corner Sticker: 4-point Sparkle + Heart -->
+        <svg class="w-8 h-8 absolute -top-3.5 -right-2.5 text-[#c44d93]" viewBox="0 0 32 32" fill="none">
+          <path d="M16 28C16 28 5 20.5 5 12.5C5 8.9 7.9 6 11.5 6C13.6 6 15.4 7 16 8.5C16.6 7 18.4 6 20.5 6C24.1 6 27 8.9 27 12.5C27 20.5 16 28 16 28Z" fill="#FFC6E7" stroke="#2E2A5E" stroke-width="1.5"/>
+        </svg>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Left: Portrait Image with Pastel Gradient Frame -->
+          <div class="md:col-span-4 flex flex-col items-center">
+            <div class="p-1.5 rounded-3xl bg-gradient-to-br from-lavender via-blossom to-skypastel shadow-lg">
+              <div class="bg-white p-1.5 rounded-[20px]">
+                <img
+                  src="avatar.jpg"
+                  alt="Chân dung Nguyễn Thị Thanh Loan"
+                  class="w-52 h-64 sm:w-56 sm:h-72 object-cover rounded-2xl"
+                />
+              </div>
+            </div>
+            <div class="mt-3.5 text-center">
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-lavender/35 text-ink">
+                MSV: 26040089
+              </span>
+            </div>
+          </div>
+
+          <!-- Right: Student Details from NotebookLM -->
+          <div class="md:col-span-8 space-y-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-[#7c63df] mb-1">Thông tin sinh viên</p>
+              <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ink">Nguyễn Thị Thanh Loan</h2>
+              <p class="font-serif italic text-lg text-[#6F5CD0] mt-2 pl-3 border-l-2 border-blossom">“Học để hiểu, hiểu để sẻ chia – và luôn tử tế với tri thức.”</p>
+              <div class="h-px w-24 mt-4 bg-gradient-to-r from-lavender via-blossom to-transparent"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+              <div class="p-3.5 rounded-2xl bg-white/75 border border-lavender/45">
+                <span class="text-xs text-inksoft block">Mã sinh viên</span>
+                <strong class="font-semibold text-ink">26040089</strong>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/75 border border-blossom/55">
+                <span class="text-xs text-inksoft block">Lớp học phần</span>
+                <strong class="font-semibold text-ink">VNU1001 - QHF11</strong>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/75 border border-skypastel/65 sm:col-span-2">
+                <span class="text-xs text-inksoft block">Ngành học &amp; Đơn vị đào tạo</span>
+                <strong class="font-semibold text-ink">Sư phạm tiếng Anh (English Language Teacher Education) – Trường Đại học Ngoại ngữ, ĐHQGHN (ULIS - VNU)</strong>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-lavender/20 via-blossom/20 to-skypastel/20 border border-white">
+              <p class="text-xs font-bold uppercase tracking-wider text-inksoft mb-1.5">Sở thích &amp; Định hướng cá nhân</p>
+              <p class="text-sm leading-relaxed text-ink">
+                Yêu thích <strong>ngôn ngữ, âm nhạc, phim ảnh</strong>; luôn chủ động khám phá các công nghệ mới và đam mê <strong>sáng tạo nội dung giáo dục</strong> hiện đại phục vụ việc học và giảng dạy tiếng Anh.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning Goals & Portfolio Goals (2 Split Glass Cards) -->
+      <div class="space-y-8 reveal">
+        <!-- Learning Objectives: 4 pillars -->
+        <div class="space-y-5">
+          <div class="text-center max-w-2xl mx-auto"><span class="text-xs font-bold tracking-widest text-[#6F5CD0]">MY JOURNEY • ĐỊNH HƯỚNG PHÁT TRIỂN</span><h3 class="font-serif font-bold text-3xl sm:text-4xl text-ink mt-1">Mục tiêu học tập &amp; Định hướng phát triển</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5"><div class="glass-card rounded-3xl p-6 relative"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-lavender/45 text-ink mb-3">01 • HỌC THUẬT</span><h4 class="font-serif font-bold text-2xl text-ink mb-2">Học thuật</h4><p class="text-sm leading-relaxed text-ink/90">Nâng cao năng lực chuyên ngành Sư phạm tiếng Anh bằng việc đọc, phân tích và đối chiếu tài liệu khoa học. Em rèn tư duy phản biện để không tiếp nhận thông tin một cách thụ động. Kỹ năng tra cứu và thẩm định nguồn theo tiêu chí chuẩn mực là nền tảng để mọi bài viết đều có căn cứ đáng tin cậy.</p></div><div class="glass-card rounded-3xl p-6 relative"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blossom/50 text-ink mb-3">02 • NGOẠI NGỮ</span><h4 class="font-serif font-bold text-2xl text-ink mb-2">Ngoại ngữ</h4><p class="text-sm leading-relaxed text-ink/90">Tiếp tục trau dồi và nâng cao năng lực tiếng Anh chuyên sâu để phục vụ tốt nhất cho việc học tập và giảng dạy. Song song với đó, em chủ động học thêm tiếng Trung như một ngoại ngữ thứ hai. Việc chinh phục thêm một ngôn ngữ mới giúp em thấu hiểu tâm lý người học sâu sắc hơn và mở rộng góc nhìn đa văn hóa.</p></div><div class="glass-card rounded-3xl p-6 relative"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-skypastel/55 text-ink mb-3">03 • NGHỀ NGHIỆP</span><h4 class="font-serif font-bold text-2xl text-ink mb-2">Nghề nghiệp</h4><p class="text-sm leading-relaxed text-ink/90">Tích lũy kỹ năng sư phạm thực tiễn qua từng bài tập, từ lập kế hoạch đến trình bày nội dung dễ hiểu. Em hướng tới thiết kế bài giảng số sáng tạo, trực quan và phù hợp với người học. Mục tiêu là tổ chức được các hoạt động học tập tương tác, nơi người học chủ động tham gia thay vì chỉ nghe giảng.</p></div><div class="glass-card rounded-3xl p-6 relative"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-lavender/45 text-ink mb-3">04 • NĂNG LỰC SỐ & AI</span><h4 class="font-serif font-bold text-2xl text-ink mb-2">Năng lực số & AI</h4><p class="text-sm leading-relaxed text-ink/90">Làm chủ các công cụ công nghệ số để học tập và làm việc nhóm hiệu quả hơn. Em rèn kỹ năng viết câu lệnh (prompt) rõ ràng, có vai trò và ràng buộc để AI hỗ trợ đúng mục đích. Mọi ứng dụng AI đều đi cùng trách nhiệm: minh bạch cách dùng, kiểm chứng kết quả và giữ vững đạo đức học thuật.</p></div></div>
+        </div>
+
+        <!-- Portfolio Objectives -->
+        <div class="glass-card rounded-3xl p-7 relative">
+          <svg class="w-8 h-7 absolute top-5 right-5 text-[#c44d93]" viewBox="0 0 36 28" fill="none">
+            <path d="M9 22H27C30.3 22 33 19.3 33 16C33 12.9 30.7 10.4 27.7 10.1C26.6 6.5 23.3 4 19.3 4C15 4 11.4 7.1 10.8 11.2C7.9 11.7 5.7 14.3 5.7 17.4C5.7 19.9 7.1 22 9 22Z" fill="#FFC6E7" stroke="#2E2A5E" stroke-width="1.4"/>
+          </svg>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blossom/50 text-ink mb-3">
+            02 • GIÁ TRỊ LƯU TRỮ
+          </span>
+          <h3 class="font-serif font-bold text-2xl sm:text-3xl text-ink mb-3">Mục tiêu của Portfolio</h3>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-ink/90 mb-5">Portfolio này là nơi em gom lại và nhìn lại toàn bộ chặng đường học phần.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><div class="rounded-2xl p-4 bg-white/75 border border-white shadow-sm hover:-translate-y-1 hover:shadow-md transition"><div class="w-10 h-10 rounded-xl bg-lavender/45 flex items-center justify-center text-xl mb-2.5">📚</div><h4 class="font-serif font-bold text-lg text-ink mb-1">Hệ thống hóa tri thức</h4><p class="text-xs sm:text-sm leading-relaxed text-ink/90">Lưu trữ khoa học toàn bộ 6 sản phẩm thực hành xuyên suốt học phần, biến kiến thức rời rạc thành hệ thống tư duy mạch lạc.</p></div><div class="rounded-2xl p-4 bg-white/75 border border-white shadow-sm hover:-translate-y-1 hover:shadow-md transition"><div class="w-10 h-10 rounded-xl bg-blossom/55 flex items-center justify-center text-xl mb-2.5">🌱</div><h4 class="font-serif font-bold text-lg text-ink mb-1">Chiêm nghiệm &amp; Tự đánh giá</h4><p class="text-xs sm:text-sm leading-relaxed text-ink/90">Ghi lại hành trình tiến bộ thực chất qua từng bài tập, nhận diện điểm mạnh và rút ra bài học kinh nghiệm cá nhân.</p></div><div class="rounded-2xl p-4 bg-white/75 border border-white shadow-sm hover:-translate-y-1 hover:shadow-md transition"><div class="w-10 h-10 rounded-xl bg-skypastel/60 flex items-center justify-center text-xl mb-2.5">💻</div><h4 class="font-serif font-bold text-lg text-ink mb-1">Minh chứng năng lực số</h4><p class="text-xs sm:text-sm leading-relaxed text-ink/90">Xây dựng hồ sơ học tập trực tuyến mang dấu ấn cá nhân để chia sẻ với giảng viên, bạn bè và làm hành trang cho nghề nghiệp sư phạm tương lai.</p></div></div>
+        </div>
+
+        <!-- Digital Mindset -->
+        <div class="space-y-5">
+          <div class="text-center"><span class="text-xs font-bold tracking-widest text-[#6F5CD0]">MY DIGITAL MINDSET • NGUYÊN TẮC HỌC TẬP SỐ</span></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="glass-card rounded-3xl p-5 sm:p-6"><div class="flex items-center gap-3 mb-2.5"><span class="w-10 h-10 rounded-xl bg-lavender/45 flex items-center justify-center text-lg">🔍</span><span class="font-serif font-bold text-2xl grad-num">01</span></div><h4 class="font-serif font-bold text-xl text-ink mb-1">Tư duy phản biện</h4><p class="text-sm leading-relaxed text-ink/90">Luôn kiểm chứng nguồn thông tin học thuật và đối chiếu kết quả từ AI trước khi tiếp nhận.</p></div><div class="glass-card rounded-3xl p-5 sm:p-6"><div class="flex items-center gap-3 mb-2.5"><span class="w-10 h-10 rounded-xl bg-blossom/55 flex items-center justify-center text-lg">🎨</span><span class="font-serif font-bold text-2xl grad-num">02</span></div><h4 class="font-serif font-bold text-xl text-ink mb-1">Sáng tạo chủ động</h4><p class="text-sm leading-relaxed text-ink/90">Kết hợp hài hòa giữa tư duy thẩm mỹ cá nhân và công cụ số để tạo ra học liệu sinh động.</p></div><div class="glass-card rounded-3xl p-5 sm:p-6"><div class="flex items-center gap-3 mb-2.5"><span class="w-10 h-10 rounded-xl bg-skypastel/60 flex items-center justify-center text-lg">🛡️</span><span class="font-serif font-bold text-2xl grad-num">03</span></div><h4 class="font-serif font-bold text-xl text-ink mb-1">Liêm chính &amp; Trách nhiệm</h4><p class="text-sm leading-relaxed text-ink/90">Sử dụng công nghệ minh bạch, tôn trọng bản quyền và bảo vệ an toàn dữ liệu cá nhân.</p></div></div>
+        </div>
+
+        <!-- Learning Roadmap -->
+        <div class="space-y-6">
+          <div class="text-center"><span class="text-xs font-bold tracking-widest text-[#6F5CD0]">LEARNING ROADMAP • HÀNH TRÌNH 6 CHỦ ĐỀ</span><h3 class="font-serif font-bold text-2xl sm:text-3xl text-ink mt-1">Lộ trình phát triển năng lực số</h3></div>
+          <div class="relative grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="hidden lg:block absolute top-6 left-[8%] right-[8%] h-0.5 rounded-full" style="background:linear-gradient(90deg,#BFD8FF,#C6B8FF,#FFC6E7)"></div>
+            <div class="flex flex-col items-center text-center"><div class="relative z-10 w-12 h-12 rounded-full flex items-center justify-center text-xl border-2 border-white shadow-md" style="background:linear-gradient(135deg,#BFD8FF,#C6B8FF,#FFC6E7)">🗂️</div><div class="glass-card rounded-2xl px-3 py-3 mt-3 w-full h-full"><span class="text-xs font-bold text-[#6F5CD0]">Bài 1</span><p class="text-sm font-semibold text-ink leading-snug mt-0.5">Quản lý tệp tin cơ bản</p></div></div><div class="flex flex-col items-center text-center"><div class="relative z-10 w-12 h-12 rounded-full flex items-center justify-center text-xl border-2 border-white shadow-md" style="background:linear-gradient(135deg,#BFD8FF,#C6B8FF,#FFC6E7)">🔎</div><div class="glass-card rounded-2xl px-3 py-3 mt-3 w-full h-full"><span class="text-xs font-bold text-[#6F5CD0]">Bài 2</span><p class="text-sm font-semibold text-ink leading-snug mt-0.5">Khai thác dữ liệu</p></div></div><div class="flex flex-col items-center text-center"><div class="relative z-10 w-12 h-12 rounded-full flex items-center justify-center text-xl border-2 border-white shadow-md" style="background:linear-gradient(135deg,#BFD8FF,#C6B8FF,#FFC6E7)">🤖</div><div class="glass-card rounded-2xl px-3 py-3 mt-3 w-full h-full"><span class="text-xs font-bold text-[#6F5CD0]">Bài 3</span><p class="text-sm font-semibold text-ink leading-snug mt-0.5">Trí tuệ nhân tạo</p></div></div><div class="flex flex-col items-center text-center"><div class="relative z-10 w-12 h-12 rounded-full flex items-center justify-center text-xl border-2 border-white shadow-md" style="background:linear-gradient(135deg,#BFD8FF,#C6B8FF,#FFC6E7)">🤝</div><div class="glass-card rounded-2xl px-3 py-3 mt-3 w-full h-full"><span class="text-xs font-bold text-[#6F5CD0]">Bài 4</span><p class="text-sm font-semibold text-ink leading-snug mt-0.5">Hợp tác số</p></div></div><div class="flex flex-col items-center text-center"><div class="relative z-10 w-12 h-12 rounded-full flex items-center justify-center text-xl border-2 border-white shadow-md" style="background:linear-gradient(135deg,#BFD8FF,#C6B8FF,#FFC6E7)">🎨</div><div class="glass-card rounded-2xl px-3 py-3 mt-3 w-full h-full"><span class="text-xs font-bold text-[#6F5CD0]">Bài 5</span><p class="text-sm font-semibold text-ink leading-snug mt-0.5">Sáng tạo nội dung</p></div></div><div class="flex flex-col items-center text-center"><div class="relative z-10 w-12 h-12 rounded-full flex items-center justify-center text-xl border-2 border-white shadow-md" style="background:linear-gradient(135deg,#BFD8FF,#C6B8FF,#FFC6E7)">🛡️</div><div class="glass-card rounded-2xl px-3 py-3 mt-3 w-full h-full"><span class="text-xs font-bold text-[#6F5CD0]">Bài 6</span><p class="text-sm font-semibold text-ink leading-snug mt-0.5">An toàn &amp; Liêm chính</p></div></div>
+          </div>
+          <div class="text-center"><button type="button" onclick="switchTab('projects')" class="px-7 py-3.5 rounded-full text-sm sm:text-base font-bold text-ink border border-white shadow-lg bg-gradient-to-r from-blossom via-lavender to-skypastel hover:scale-105 transition">Khám phá chi tiết 6 Dự án →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: TRANG DỰ ÁN (BÀI 1 ĐẾN BÀI 6 + CHI TIẾT NHÚNG PDF)            -->
+    <!-- ===================================================================== -->
+    <section id="view-projects" class="spa-view space-y-8">
+      <!-- Sub-view A: 2x3 Grid of 6 Lessons -->
+      <div id="projects-grid-container" class="space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2.5">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-bold bg-skypastel/50 text-ink">
+            LEARNING MOMENTS • 6 SẢN PHẨM THỰC HÀNH
+          </span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ink">
+            6 Chủ Đề Năng Lực Số &amp; Ứng Dụng AI
+          </h2>
+          <p class="text-sm text-inksoft">
+            Nhấp vào từng thẻ bài học bên dưới để xem mục tiêu, tài liệu PDF gốc và bài học rút ra chi tiết.
+          </p>
+        </div>
+
+        <div id="lesson-filters" class="flex flex-wrap justify-center gap-2.5">
+          <button type="button" class="lf-btn" aria-pressed="true" onclick="filterLessons('all',this)">Tất cả (06)</button>
+          <button type="button" class="lf-btn" aria-pressed="false" onclick="filterLessons('data',this)">Dữ liệu &amp; Nền tảng</button>
+          <button type="button" class="lf-btn" aria-pressed="false" onclick="filterLessons('ai',this)">Trí tuệ nhân tạo</button>
+          <button type="button" class="lf-btn" aria-pressed="false" onclick="filterLessons('collab',this)">Hợp tác &amp; An toàn số</button>
+        </div>
+
+        <!-- 2x3 Grid on Desktop (md:grid-cols-3), 1 Column on Mobile -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="lesson-cards-grid">
+          <!-- Cards populated dynamically from structured NotebookLM dataset -->
+        </div>
+      </div>
+
+      <!-- Sub-view B: Lesson Detail View (with Embedded PDF & Download Button) -->
+      <div id="lesson-detail-container" class="hidden">
+        <!-- Back to Grid Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <button onclick="backToProjectsGrid()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/85 border border-lavender hover:bg-lavender/30 text-ink transition shadow-sm">
+            ← Quay lại danh sách 6 bài
+          </button>
+
+          <!-- Quick Lesson Switcher Pills -->
+          <div class="flex flex-wrap items-center gap-1.5" id="detail-quick-pills"></div>
+        </div>
+
+        <article class="glass-card rounded-3xl p-6 sm:p-10 relative">
+          <!-- Decorative Corner Sparkle -->
+          <svg class="w-8 h-8 absolute top-6 right-6 text-[#8a72e8] opacity-75" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2L18.8 13.2L30 16L18.8 18.8L16 30L13.2 18.8L2 16L13.2 13.2L16 2Z" fill="#C6B8FF" stroke="#2E2A5E" stroke-width="1.4"/>
+          </svg>
+
+          <!-- TOP SECTION: Title & Lesson Objectives -->
+          <div class="space-y-4">
+            <span id="detail-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-lavender/45 text-ink">
+              BÀI THỰC HÀNH
+            </span>
+            <h2 id="detail-title" class="font-serif font-bold text-3xl sm:text-4xl text-ink leading-snug">
+              Tiêu đề bài học
+            </h2>
+
+            <div class="p-5 rounded-2xl bg-gradient-to-r from-lavender/25 via-white/80 to-skypastel/25 border border-lavender/50">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#634bc9] mb-1.5 flex items-center gap-1.5">
+                <span>✦</span> Mục tiêu bài học
+              </h3>
+              <p id="detail-objective" class="text-sm sm:text-[15px] leading-relaxed text-ink">
+                Nội dung mục tiêu bài học...
+              </p>
+            </div>
+          </div>
+
+          <!-- GENEROUS SPACING (~3 lines equivalent) -->
+          <div class="my-12 border-t border-dashed border-lavender/60"></div>
+
+          <!-- MIDDLE SECTION (CRITICAL): Embedded PDF Viewer + Download Button -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-serif font-bold text-2xl text-ink">Minh chứng báo cáo thực hành (PDF)</h3>
+                <p id="detail-pdf-label" class="text-xs text-inksoft">Tài liệu đính kèm trực tiếp từ hồ sơ học tập</p>
+              </div>
+
+              <a
+                id="detail-download-btn"
+                href="bai1.pdf"
+                download="bai1.pdf"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-ink bg-gradient-to-r from-lavender via-blossom to-skypastel shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+                </svg>
+                <span>Tải file PDF</span>
+              </a>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border-2 border-lavender/70 bg-white/90 shadow-inner">
+              <iframe
+                id="detail-pdf-frame"
+                src="bai1.pdf"
+                title="Trình xem tài liệu PDF"
+                class="w-full h-[620px] block"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- GENEROUS SPACING (~3 lines equivalent) -->
+          <div class="my-12 border-t border-dashed border-blossom/70"></div>
+
+          <!-- BOTTOM SECTION: Summary & Lessons Learned -->
+          <div class="p-6 rounded-2xl bg-gradient-to-r from-blossom/25 via-white/85 to-lavender/25 border border-blossom/60">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#b53e83] mb-2 flex items-center gap-1.5">
+              <span>❀</span> Tổng kết &amp; Bài học rút ra
+            </h3>
+            <p id="detail-takeaway" class="text-sm sm:text-[15px] leading-relaxed text-ink">
+              Nội dung tổng kết bài học...
+            </p>
+          </div>
+
+          <div id="detail-nav" class="mt-8 flex flex-wrap items-center justify-between gap-3"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: TRANG TỔNG KẾT & KHOẢNH KHẮC ĐÁNG NHỚ                         -->
+    <!-- ===================================================================== -->
+    <section id="view-summary" class="spa-view space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-2.5">
+        <span class="inline-block px-4 py-1 rounded-full text-xs font-bold bg-blossom/50 text-ink">
+          PERSONAL REFLECTION • NHÌN LẠI HÀNH TRÌNH
+        </span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ink">
+          Tổng Kết &amp; Khoảnh Khắc Đáng Nhớ
+        </h2>
+        <p class="text-sm text-inksoft">
+          Đúc kết trải nghiệm cá nhân, giá trị tri thức và lưu giữ 6 dấu ấn thực hành qua từng chủ đề.
+        </p>
+      </div>
+
+      <!-- Reflection & Experience Card -->
+      <div class="glass-card rounded-3xl p-6 sm:p-9 relative">
+        <svg class="w-8 h-8 absolute top-5 right-6 text-[#8a72e8]" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L18.8 13.2L30 16L18.8 18.8L16 30L13.2 18.8L2 16L13.2 13.2L16 2Z" fill="#C6B8FF" stroke="#2E2A5E" stroke-width="1.4"/>
+        </svg>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-lavender/40 text-ink mb-3">
+          TRẢI NGHIỆM &amp; CẢM NHẬN CÁ NHÂN
+        </span>
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-ink mb-3">
+          Kết nối tri thức thành sản phẩm số thực tế
+        </h3>
+        <p class="text-sm sm:text-[15px] leading-relaxed text-ink/90">
+          Việc tự tay thiết kế và xây dựng website Portfolio là một trải nghiệm mới mẻ, giúp kết nối kiến thức của cả 6 bài học thành một sản phẩm thực tế có giá trị lưu trữ lâu dài. Từ những thao tác tổ chức thư mục căn bản nhất cho đến việc điều phối đa công cụ AI và thiết kế giao diện web, mỗi bước đi đều giúp em tự tin hơn trong vai trò một sinh viên Sư phạm tiếng Anh thời đại số.
+        </p>
+      </div>
+
+
+      <!-- Learning in numbers -->
+      <div id="stats-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="glass-card rounded-3xl p-6 text-center"><p class="font-serif font-bold text-6xl grad-num inline-block"><span class="count" data-to="6" data-suf="" data-pad="2">06</span></p><p class="text-sm text-inksoft mt-1">Chủ đề thực hành</p></div>
+        <div class="glass-card rounded-3xl p-6 text-center"><p class="font-serif font-bold text-6xl grad-num inline-block"><span class="count" data-to="11" data-suf="+" data-pad="0">11+</span></p><p class="text-sm text-inksoft mt-1">Nguồn học thuật thẩm định</p></div>
+        <div class="glass-card rounded-3xl p-6 text-center"><p class="font-serif font-bold text-6xl grad-num inline-block"><span class="count" data-to="100" data-suf="%" data-pad="0">100%</span></p><p class="text-sm text-inksoft mt-1">Hoàn thành mục tiêu</p></div>
+      </div>
+      <p class="text-center text-xs font-bold tracking-widest text-[#6F5CD0] -mb-4">MY LEARNING IN NUMBERS</p>
+
+      <!-- Digital toolkit -->
+      <div id="toolkit" class="space-y-5">
+        <div class="text-center"><span class="text-xs font-bold tracking-widest text-[#6F5CD0]">DIGITAL SKILLS</span><h3 class="font-serif font-bold text-3xl text-ink">My Digital Toolkit</h3></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass-card rounded-3xl p-6 space-y-3"><h4 class="font-serif font-bold text-xl text-ink">AI Tools</h4><div><div class="flex justify-between text-xs font-semibold text-ink mb-1"><span>ChatGPT</span><span class="pct" data-v="90">0%</span></div><div class="h-2.5 rounded-full bg-white/80 border border-lavender/40 overflow-hidden"><div class="bar-fill h-full rounded-full" data-w="90" style="background:linear-gradient(90deg,#C6B8FF,#FFC6E7)"></div></div></div><div><div class="flex justify-between text-xs font-semibold text-ink mb-1"><span>Gemini</span><span class="pct" data-v="85">0%</span></div><div class="h-2.5 rounded-full bg-white/80 border border-lavender/40 overflow-hidden"><div class="bar-fill h-full rounded-full" data-w="85" style="background:linear-gradient(90deg,#C6B8FF,#FFC6E7)"></div></div></div><div><div class="flex justify-between text-xs font-semibold text-ink mb-1"><span>NotebookLM</span><span class="pct" data-v="80">0%</span></div><div class="h-2.5 rounded-full bg-white/80 border border-lavender/40 overflow-hidden"><div class="bar-fill h-full rounded-full" data-w="80" style="background:linear-gradient(90deg,#C6B8FF,#FFC6E7)"></div></div></div></div>
+          <div class="glass-card rounded-3xl p-6 space-y-3"><h4 class="font-serif font-bold text-xl text-ink">Design Tools</h4><div><div class="flex justify-between text-xs font-semibold text-ink mb-1"><span>Canva</span><span class="pct" data-v="95">0%</span></div><div class="h-2.5 rounded-full bg-white/80 border border-lavender/40 overflow-hidden"><div class="bar-fill h-full rounded-full" data-w="95" style="background:linear-gradient(90deg,#BFD8FF,#FFC6E7)"></div></div></div></div>
+          <div class="glass-card rounded-3xl p-6 space-y-3"><h4 class="font-serif font-bold text-xl text-ink">Collaboration Tools</h4><div><div class="flex justify-between text-xs font-semibold text-ink mb-1"><span>Google Drive</span><span class="pct" data-v="90">0%</span></div><div class="h-2.5 rounded-full bg-white/80 border border-lavender/40 overflow-hidden"><div class="bar-fill h-full rounded-full" data-w="90" style="background:linear-gradient(90deg,#C6B8FF,#FFC6E7)"></div></div></div><div><div class="flex justify-between text-xs font-semibold text-ink mb-1"><span>Google Meet</span><span class="pct" data-v="85">0%</span></div><div class="h-2.5 rounded-full bg-white/80 border border-lavender/40 overflow-hidden"><div class="bar-fill h-full rounded-full" data-w="85" style="background:linear-gradient(90deg,#C6B8FF,#FFC6E7)"></div></div></div><div><div class="flex justify-between text-xs font-semibold text-ink mb-1"><span>Trello</span><span class="pct" data-v="80">0%</span></div><div class="h-2.5 rounded-full bg-white/80 border border-lavender/40 overflow-hidden"><div class="bar-fill h-full rounded-full" data-w="80" style="background:linear-gradient(90deg,#C6B8FF,#FFC6E7)"></div></div></div><div><div class="flex justify-between text-xs font-semibold text-ink mb-1"><span>Google Sheets</span><span class="pct" data-v="75">0%</span></div><div class="h-2.5 rounded-full bg-white/80 border border-lavender/40 overflow-hidden"><div class="bar-fill h-full rounded-full" data-w="75" style="background:linear-gradient(90deg,#C6B8FF,#FFC6E7)"></div></div></div></div>
+        </div>
+      </div>
+
+      <!-- 3-Column Highlights: Key Skills, Favorite Highlight, Challenges Overcome -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Key Skills -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-skypastel/55 text-ink mb-3">
+              DIGITAL SKILLS
+            </span>
+            <h4 class="font-serif font-bold text-2xl text-ink mb-2.5">Kiến thức &amp; Kỹ năng quan trọng nhất</h4>
+            <p class="text-sm leading-relaxed text-ink/90">
+              Tư duy hệ thống hóa dữ liệu, kỹ năng đặt câu lệnh (Prompt Engineering) điều phối AI giải quyết vấn đề và khả năng tự học, tự kiểm chứng thông tin học thuật trong kỷ nguyên số.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-skypastel/50 text-xs font-semibold text-[#3c6eb4]">
+            #TưDuyHệThống • #PromptEngineering
+          </div>
+        </div>
+
+        <!-- Most Satisfying Highlight -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blossom/55 text-ink mb-3">
+              ĐIỂM TÂM ĐẮC NHẤT
+            </span>
+            <h4 class="font-serif font-bold text-2xl text-ink mb-2.5">Sáng tạo học liệu &amp; Liêm chính số</h4>
+            <p class="text-sm leading-relaxed text-ink/90">
+              Biết cách phối hợp nhịp nhàng giữa tư duy thiết kế thẩm mỹ và công cụ AI tạo sinh để tạo ra các sản phẩm truyền thông giáo dục sinh động (Infographic, video nhóm, web portfolio) đồng thời luôn giữ vững nguyên tắc liêm chính học thuật tại ULIS.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-blossom/50 text-xs font-semibold text-[#b53e83]">
+            #SángTạoSố • #LiêmChínhHọcThuật
+          </div>
+        </div>
+
+        <!-- Challenges Overcome -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-lavender/45 text-ink mb-3">
+              THÁCH THỨC VƯỢT QUA
+            </span>
+            <h4 class="font-serif font-bold text-2xl text-ink mb-2.5">Kiểm chứng AI &amp; Làm chủ kỹ thuật</h4>
+            <p class="text-sm leading-relaxed text-ink/90">
+              Vượt qua rào cản ban đầu khi AI tạo sinh dễ trả lời chung chung hoặc mắc lỗi chữ tiếng Việt trên hình ảnh, cũng như thử thách chuyển hóa báo cáo học thuật thành website hoàn chỉnh thông qua việc rèn luyện prompt lặp và kiểm chứng nguồn tin chuẩn xác.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-lavender/50 text-xs font-semibold text-[#634bc9]">
+            #TựKiểmChứng • #KiênTrìThửNghiệm
+          </div>
+        </div>
+      </div>
+
+      <!-- Polaroid Gallery: "Những khoảnh khắc đáng nhớ" -->
+      <div class="space-y-6 pt-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-lavender/50 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#b53e83]">LEARNING MOMENTS</span>
+            <h3 class="font-serif font-bold text-3xl text-ink">Những khoảnh khắc đáng nhớ</h3>
+          </div>
+          <p class="text-xs text-inksoft">Nhấp vào từng khung ảnh Polaroid để phóng to xem chi tiết</p>
+        </div>
+
+        <!-- 6 Polaroid Frames (anh1.png to anh6.png) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 pt-3">
+          <!-- Polaroid 1 -->
+          <div onclick="openLightbox('anh1.png', 'Bài 1: Máy tính và các thiết bị ngoại vi — Thực hành tổ chức cây thư mục Windows khoa học')" class="polaroid-card polaroid-tilt-left">
+            <div class="washi-tape washi-lavender"></div>
+            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-lavender/15 border border-lavender/30">
+              <img src="anh1.png" alt="Khoảnh khắc Bài 1" class="w-full h-full object-cover" />
+            </div>
+            <div class="mt-3.5 text-center px-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#634bc9] block">Khoảnh khắc 01 • Bài 1</span>
+              <p class="font-serif font-bold text-lg text-ink leading-snug mt-0.5">
+                Tổ chức tệp tin &amp; thư mục khoa học trên Windows
+              </p>
+            </div>
+          </div>
+
+          <!-- Polaroid 2 -->
+          <div onclick="openLightbox('anh2.png', 'Bài 2: Khai thác dữ liệu và thông tin — Thẩm định 11 nguồn tài liệu học thuật trên Google Scholar')" class="polaroid-card polaroid-tilt-right">
+            <div class="washi-tape washi-pink"></div>
+            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-blossom/15 border border-blossom/30">
+              <img src="anh2.png" alt="Khoảnh khắc Bài 2" class="w-full h-full object-cover" />
+            </div>
+            <div class="mt-3.5 text-center px-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#b53e83] block">Khoảnh khắc 02 • Bài 2</span>
+              <p class="font-serif font-bold text-lg text-ink leading-snug mt-0.5">
+                Đánh giá 11 nguồn học thuật trên Google Scholar
+              </p>
+            </div>
+          </div>
+
+          <!-- Polaroid 3 -->
+          <div onclick="openLightbox('anh3.png', 'Bài 3: Tổng quan về trí tuệ nhân tạo — Rèn luyện kỹ thuật Prompt Engineering tối ưu học tập')" class="polaroid-card polaroid-tilt-left">
+            <div class="washi-tape washi-lavender"></div>
+            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-skypastel/20 border border-skypastel/40">
+              <img src="anh3.png" alt="Khoảnh khắc Bài 3" class="w-full h-full object-cover" />
+            </div>
+            <div class="mt-3.5 text-center px-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#3c6eb4] block">Khoảnh khắc 03 • Bài 3</span>
+              <p class="font-serif font-bold text-lg text-ink leading-snug mt-0.5">
+                Làm chủ kỹ thuật viết Prompt cho AI tạo sinh
+              </p>
+            </div>
+          </div>
+
+          <!-- Polaroid 4 -->
+          <div onclick="openLightbox('anh4.png', 'Bài 4: Giao tiếp và hợp tác trong môi trường số — Điều phối Nhóm 11 qua Trello, Google Drive & Sheets')" class="polaroid-card polaroid-tilt-right">
+            <div class="washi-tape washi-pink"></div>
+            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-lavender/15 border border-lavender/30">
+              <img src="anh4.png" alt="Khoảnh khắc Bài 4" class="w-full h-full object-cover" />
+            </div>
+            <div class="mt-3.5 text-center px-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#634bc9] block">Khoảnh khắc 04 • Bài 4</span>
+              <p class="font-serif font-bold text-lg text-ink leading-snug mt-0.5">
+                Hợp tác dự án video Nhóm 11 trên môi trường số
+              </p>
+            </div>
+          </div>
+
+          <!-- Polaroid 5 -->
+          <div onclick="openLightbox('anh5.png', 'Bài 5: Sáng tạo nội dung số — Thiết kế Infographic giáo dục bằng Yeri AI & Canva')" class="polaroid-card polaroid-tilt-left">
+            <div class="washi-tape washi-lavender"></div>
+            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-blossom/15 border border-blossom/30">
+              <img src="anh5.png" alt="Khoảnh khắc Bài 5" class="w-full h-full object-cover" />
+            </div>
+            <div class="mt-3.5 text-center px-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#b53e83] block">Khoảnh khắc 05 • Bài 5</span>
+              <p class="font-serif font-bold text-lg text-ink leading-snug mt-0.5">
+                Sáng tạo học liệu Infographic với AI &amp; Canva
+              </p>
+            </div>
+          </div>
+
+          <!-- Polaroid 6 -->
+          <div onclick="openLightbox('anh6.png', 'Bài 6: An toàn và liêm chính học thuật trong môi trường số — Xây dựng bộ nguyên tắc sử dụng AI có trách nhiệm')" class="polaroid-card polaroid-tilt-right">
+            <div class="washi-tape washi-pink"></div>
+            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-skypastel/20 border border-skypastel/40">
+              <img src="anh6.png" alt="Khoảnh khắc Bài 6" class="w-full h-full object-cover" />
+            </div>
+            <div class="mt-3.5 text-center px-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#3c6eb4] block">Khoảnh khắc 06 • Bài 6</span>
+              <p class="font-serif font-bold text-lg text-ink leading-snug mt-0.5">
+                Sử dụng AI có trách nhiệm &amp; liêm chính học thuật
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-5">
+        <div class="text-center"><span class="text-xs font-bold tracking-widest text-[#6F5CD0]">PERSONAL REFLECTION</span><h3 class="font-serif font-bold text-3xl text-ink">Lessons Beyond the Screen</h3></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="glass-card rounded-3xl p-6"><span class="font-serif font-bold text-4xl grad-num">01</span><h4 class="font-serif font-bold text-xl text-ink my-2">Kiểm chứng trước khi tin</h4><p class="text-sm text-ink/90 leading-relaxed">Từ 11 nguồn trên Google Scholar, em học cách hỏi: ai viết, ai xuất bản, có đáng tin không.</p></div><div class="glass-card rounded-3xl p-6"><span class="font-serif font-bold text-4xl grad-num">02</span><h4 class="font-serif font-bold text-xl text-ink my-2">Công cụ là bạn đồng hành, không phải lối tắt</h4><p class="text-sm text-ink/90 leading-relaxed">Prompt rõ ràng giúp AI hỗ trợ tốt hơn, nhưng lập luận và trách nhiệm vẫn thuộc về em.</p></div><div class="glass-card rounded-3xl p-6"><span class="font-serif font-bold text-4xl grad-num">03</span><h4 class="font-serif font-bold text-xl text-ink my-2">Làm việc nhóm cần sự minh bạch</h4><p class="text-sm text-ink/90 leading-relaxed">Phân công rõ, ghi chép đầy đủ và giữ tài nguyên chung gọn gàng giúp cả nhóm đi đúng tiến độ.</p></div></div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="text-center"><span class="text-xs font-bold tracking-widest text-[#6F5CD0]">FUTURE ROADMAP • ĐỊNH HƯỚNG TƯƠNG LAI</span><h3 class="font-serif font-bold text-3xl text-ink mt-1">Định hướng ứng dụng trong tương lai</h3></div>
+        <div class="relative grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="hidden md:block absolute top-6 left-[17%] right-[17%] h-0.5 rounded-full" style="background:linear-gradient(90deg,#BFD8FF,#C6B8FF,#FFC6E7)"></div>
+          <div class="flex flex-col items-center"><div class="relative z-10 w-12 h-12 rounded-full flex items-center justify-center text-xl border-2 border-white shadow-md mb-3" style="background:linear-gradient(135deg,#BFD8FF,#C6B8FF,#FFC6E7)">🌱</div><div class="glass-card rounded-3xl p-6 w-full h-full"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-lavender/45 text-ink mb-2">Giai đoạn 1</span><h4 class="font-serif font-bold text-xl text-ink mb-2">Năm nhất &amp; Năm hai</h4><p class="text-sm leading-relaxed text-ink/90">Tiếp tục chuẩn hóa phương pháp tìm kiếm tài liệu học thuật, ứng dụng AI hỗ trợ rèn luyện kỹ năng ngoại ngữ và mở rộng kho lưu trữ hồ sơ học tập số khoa học.</p></div></div><div class="flex flex-col items-center"><div class="relative z-10 w-12 h-12 rounded-full flex items-center justify-center text-xl border-2 border-white shadow-md mb-3" style="background:linear-gradient(135deg,#BFD8FF,#C6B8FF,#FFC6E7)">🎨</div><div class="glass-card rounded-3xl p-6 w-full h-full"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-lavender/45 text-ink mb-2">Giai đoạn 2</span><h4 class="font-serif font-bold text-xl text-ink mb-2">Năm ba &amp; Thực tập sư phạm</h4><p class="text-sm leading-relaxed text-ink/90">Vận dụng thành thạo các công cụ sáng tạo nội dung số để thiết kế học liệu trực quan, trò chơi tương tác và bài giảng số sinh động cho người học.</p></div></div><div class="flex flex-col items-center"><div class="relative z-10 w-12 h-12 rounded-full flex items-center justify-center text-xl border-2 border-white shadow-md mb-3" style="background:linear-gradient(135deg,#BFD8FF,#C6B8FF,#FFC6E7)">🌸</div><div class="glass-card rounded-3xl p-6 w-full h-full"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-lavender/45 text-ink mb-2">Giai đoạn 3</span><h4 class="font-serif font-bold text-xl text-ink mb-2">Tốt nghiệp &amp; Nghề nghiệp</h4><p class="text-sm leading-relaxed text-ink/90">Duy trì tư duy phản biện, chủ động cập nhật các công nghệ giáo dục mới và giữ vững nguyên tắc đạo đức, nhân văn trong môi trường số.</p></div></div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl p-8 sm:p-12 text-center border border-white shadow-lg" style="background:linear-gradient(135deg,rgba(191,216,255,.6),rgba(198,184,255,.6),rgba(255,198,231,.6))">
+        <span class="text-xs font-bold tracking-widest text-[#6F5CD0]">A NOTE TO MYSELF</span>
+        <p class="font-serif italic text-2xl sm:text-3xl text-ink leading-snug mt-3 max-w-2xl mx-auto">“Công nghệ không thay thế em, mà là đôi cánh giúp em bay xa hơn trong hành trình tri thức. Nhưng cánh chỉ đưa em đến nơi em muốn khi em tự cầm lái: hãy giữ tư duy độc lập, luôn hoài nghi một cách tử tế và trung thực trong từng trang viết. Hãy dùng AI để mở rộng giới hạn của bản thân, không phải để né tránh việc học, để mỗi ngôn ngữ em chạm tới đều mang theo sự hiểu biết thật.”</p>
+      </div>
+
+      <div class="relative rounded-3xl p-1 shadow-lg" style="background:linear-gradient(135deg,#BFD8FF,#C6B8FF,#FFC6E7,#BFD8FF)">
+        <div class="relative rounded-[22px] bg-white/90 px-6 py-9 sm:px-12 text-center">
+          <span class="twinkle" style="top:14px;left:22px;color:#C6B8FF">✦</span><span class="twinkle" style="top:20px;right:26px;color:#FFC6E7;animation-delay:1s">✧</span><span class="twinkle" style="bottom:16px;left:40px;color:#BFD8FF;animation-delay:2s">✦</span><span class="twinkle" style="bottom:22px;right:36px;color:#C6B8FF;animation-delay:.5s">✧</span>
+          <span class="text-xs font-bold tracking-widest text-[#6F5CD0]">WITH GRATITUDE</span>
+          <h3 class="font-serif font-bold text-3xl sm:text-4xl text-ink mt-1 mb-4">Lời cảm ơn gửi tới Thầy/Cô</h3>
+          <p class="text-sm sm:text-[15px] leading-loose text-ink/90 max-w-2xl mx-auto">Em xin gửi lời cảm ơn chân thành và sự trân trọng sâu sắc tới các Thầy/Cô giảng viên học phần Nhập môn Công nghệ số và Trí tuệ nhân tạo, Trường Đại học Ngoại ngữ – ĐHQGHN. Cảm ơn Thầy/Cô đã tận tình hướng dẫn, truyền cảm hứng và luôn kiên nhẫn đồng hành, để em tự tin làm chủ công nghệ số trong học tập cũng như định hướng con đường sư phạm tương lai.</p>
+          <button id="sakura-btn" onclick="sendSakura()" class="mt-7 px-6 py-3 rounded-full text-sm font-bold text-ink border border-white shadow-md bg-gradient-to-r from-blossom via-lavender to-skypastel hover:scale-105 transition">Gửi một nhành hoa anh đào 🌸</button>
+        </div>
+      </div>
+
+      <div id="fb-box" class="glass-card rounded-3xl p-6 sm:p-9 text-center max-w-2xl mx-auto w-full">
+        <span class="text-xs font-bold tracking-widest text-[#6F5CD0]">FEEDBACK CORNER</span>
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-ink mt-1 mb-4">Góc ghi nhận &amp; Góp ý cho Portfolio ✨</h3>
+        <div class="flex flex-wrap justify-center gap-2.5 mb-4"><button type="button" class="fb-chip px-4 py-2 rounded-full text-sm font-semibold border border-lavender bg-white/85 text-ink transition" aria-pressed="false">🌟 Nội dung chỉn chu</button><button type="button" class="fb-chip px-4 py-2 rounded-full text-sm font-semibold border border-lavender bg-white/85 text-ink transition" aria-pressed="false">🎨 Giao diện sáng tạo</button><button type="button" class="fb-chip px-4 py-2 rounded-full text-sm font-semibold border border-lavender bg-white/85 text-ink transition" aria-pressed="false">💡 Ứng dụng AI tốt</button></div>
+        <textarea id="fb-text" rows="3" maxlength="300" placeholder="Thầy/Cô có thể để lại vài dòng nhận xét tại đây..." class="w-full rounded-2xl border border-lavender/70 bg-white/90 p-3.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lavender resize-none"></textarea>
+        <button type="button" onclick="submitFeedback()" class="mt-4 px-6 py-3 rounded-full text-sm font-bold text-ink border border-white shadow-md bg-gradient-to-r from-blossom via-lavender to-skypastel hover:scale-105 transition">Gửi lời nhắn</button>
+      </div>
+
+      <p class="text-center text-sm font-serif italic text-inksoft pt-6">You've reached the end of this chapter, but not the end of my journey.</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-lavender/45 bg-white/60 backdrop-blur-md mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-serif font-bold text-lg text-ink">
+          © 2026 Nguyễn Thị Thanh Loan • MSV: 26040089 • ULIS - VNU
+        </p>
+        <p class="text-xs text-inksoft mt-0.5">
+          Học phần: Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (VNU1001 - QHF11)
+        </p>
+      </div>
+
+      <!-- Quick Navigation Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button onclick="switchTab('about')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/85 border border-lavender/60 text-ink hover:bg-lavender/35 transition">
+          1. Giới thiệu
+        </button>
+        <button onclick="switchTab('projects')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/85 border border-blossom/70 text-ink hover:bg-blossom/35 transition">
+          2. Dự án
+        </button>
+        <button onclick="switchTab('summary')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/85 border border-skypastel/80 text-ink hover:bg-skypastel/45 transition">
+          3. Tổng kết
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed Pastel Pink Back-to-Top Button -->
+  <button
+    id="back-to-top"
+    onclick="scrollToTop()"
+    aria-label="Cuộn lên đầu trang"
+    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-blossom text-ink border border-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:scale-110 hover:bg-[#ffb3df]"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Fullscreen Lightbox Modal for Polaroid Photos -->
+  <div
+    id="lightbox-modal"
+    onclick="closeLightbox(event)"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 backdrop-blur-md p-4 sm:p-8"
+  >
+    <div class="relative max-w-3xl w-full bg-white rounded-3xl p-4 sm:p-6 shadow-2xl border-2 border-lavender" onclick="event.stopPropagation()">
+      <button
+        onclick="closeLightbox()"
+        aria-label="Đóng ảnh phóng to"
+        class="absolute -top-3.5 -right-3.5 w-10 h-10 rounded-full bg-blossom text-ink font-bold border-2 border-white shadow-md flex items-center justify-center hover:scale-105 transition"
+      >
+        ✕
+      </button>
+      <div class="rounded-2xl overflow-hidden bg-lavender/10 max-h-[72vh] flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="Ảnh phóng to" class="max-h-[70vh] w-auto object-contain rounded-xl" />
+      </div>
+      <p id="lightbox-caption" class="mt-4 text-center font-serif font-bold text-xl text-ink"></p>
+    </div>
+  </div>
+
+  <!-- JavaScript: SPA Navigation, Data Store, Sakura Petals, Scroll Reveal & Lightbox -->
+  <script>
+    // Structured Academic Data from NotebookLM (6 Practical Lessons)
+    const lessonsData = [
+      {
+        id: 1,
+        code: "Bài 1",
+        title: "Máy tính và các thiết bị ngoại vi",
+        pdf: "bai1.pdf",
+        accent: "from-lavender/45 to-skypastel/35",
+        badgeBg: "bg-lavender/45",
+        shortDesc: "Tổ chức, quản lý tệp tin và thư mục khoa học trên hệ điều hành Windows.",
+        objective: "Thực hành thao tác cơ bản với tệp tin và thư mục trên Windows (truy cập ổ đĩa dữ liệu, tạo thư mục chuẩn hóa, đổi tên, sao chép, di chuyển, xóa và khôi phục dữ liệu an toàn).",
+        takeaway: "Bài này rèn kỹ năng thao tác với tệp tin và thư mục trên Windows: tạo thư mục chuẩn hóa, đổi tên, sao chép, di chuyển, xóa và khôi phục dữ liệu. Giá trị thực tế là em tìm lại tài liệu nhanh hơn, hạn chế thất lạc và an tâm hơn khi lưu trữ bài học. Bài học rút ra là sự cẩn trọng: đặt tên rõ ràng và sao lưu đúng lúc sẽ tiết kiệm rất nhiều thời gian về sau."
+      },
+      {
+        id: 2,
+        code: "Bài 2",
+        title: "Khai thác dữ liệu và thông tin",
+        pdf: "bai2.pdf",
+        accent: "from-blossom/45 to-lavender/35",
+        badgeBg: "bg-blossom/50",
+        shortDesc: "Tra cứu và thẩm định độ tin cậy của 11 nguồn tài liệu học thuật trên Google Scholar.",
+        objective: "Tìm kiếm tài liệu chuyên ngành Sư phạm tiếng Anh (chủ đề thực tập sư phạm trong đào tạo giáo viên tiếng Anh) qua cơ sở dữ liệu học thuật, tạp chí khoa học, sách chuyên khảo và báo cáo nghiên cứu.",
+        takeaway: "Em thực hành tra cứu trên Google Scholar và thẩm định 11 nguồn theo năm tiêu chí: tác giả, nhà xuất bản, phương pháp nghiên cứu, mức độ trích dẫn và tính cập nhật. Nhờ đó em chọn được tài liệu đáng tin cho chủ đề thực tập sư phạm thay vì dùng thông tin đầu tiên tìm thấy. Bài học lớn nhất là tư duy phản biện: một nguồn xuất hiện nhiều chưa chắc đã đáng tin, và mọi trích dẫn đều cần được ghi nguồn rõ ràng."
+      },
+      {
+        id: 3,
+        code: "Bài 3",
+        title: "Tổng quan về trí tuệ nhân tạo",
+        pdf: "bai3.pdf",
+        accent: "from-skypastel/50 to-lavender/35",
+        badgeBg: "bg-skypastel/55",
+        shortDesc: "Phát triển kỹ năng viết câu lệnh (Prompt Engineering) hiệu quả trong học tập.",
+        objective: "Hiểu nguyên lý hoạt động của AI tạo sinh và thực hành thiết kế câu lệnh có cấu trúc cho chu trình học tập gồm 3 tác vụ: Tóm tắt tài liệu khoa học, Giải thích khái niệm trừu tượng và Tạo câu hỏi ôn tập.",
+        takeaway: "Kỹ năng cốt lõi của bài là viết prompt có vai trò, bối cảnh, giới hạn độ dài và ràng buộc rõ ràng cho ba tác vụ: tóm tắt tài liệu, giải thích khái niệm và tạo câu hỏi ôn tập. Giá trị thực tế là ChatGPT trở thành trợ lý học tập hữu ích, cho kết quả bám sát tài liệu hơn. Em rút ra rằng AI chỉ tốt khi người dùng hỏi tốt, và luôn phải đối chiếu kết quả với nguồn gốc thay vì tin tuyệt đối."
+      },
+      {
+        id: 4,
+        code: "Bài 4",
+        title: "Giao tiếp và hợp tác trong môi trường số",
+        pdf: "bai4.pdf",
+        accent: "from-lavender/45 to-blossom/35",
+        badgeBg: "bg-lavender/45",
+        shortDesc: "Điều phối dự án video Nhóm 11 bằng hệ sinh thái công cụ làm việc trực tuyến.",
+        objective: "Vận dụng các công cụ hợp tác trực tuyến để triển khai dự án video của Nhóm 11 tìm hiểu về ứng dụng AI trong học tập ngoại ngữ và giáo dục qua các giai đoạn từ kịch bản, quay dựng đến hoàn thiện.",
+        takeaway: "Nhóm 11 phối hợp làm dự án video bằng Trello, Google Drive, Google Meet và Google Sheets để phân công, lưu trữ tài nguyên, họp và theo dõi tiến độ. Cách làm này giúp công việc minh bạch, ai cũng biết em phụ trách phần nào và hạn chót ra sao. Bài học là tinh thần chủ động hợp tác: báo cáo kịp thời, ghi nhận đóng góp và giữ tài nguyên chung gọn gàng giúp cả nhóm tiến nhanh hơn."
+      },
+      {
+        id: 5,
+        code: "Bài 5",
+        title: "Sáng tạo nội dung số",
+        pdf: "bai5.pdf",
+        accent: "from-blossom/45 to-skypastel/35",
+        badgeBg: "bg-blossom/50",
+        shortDesc: "Kết hợp tư duy thiết kế và công cụ AI để biên tập học liệu truyền thông số.",
+        objective: "Ứng dụng tư duy thiết kế đồ họa kết hợp với các công cụ trí tuệ nhân tạo tạo sinh để biên tập, thiết kế học liệu và sản phẩm truyền thông giáo dục trực quan.",
+        takeaway: "Em kết hợp tư duy thiết kế với AI tạo sinh (Yeri AI) và Canva để làm infographic giáo dục trực quan. Giá trị thực tế là học liệu rõ ràng, đẹp mắt hơn và có thể dùng cho việc giảng dạy sau này. Qua bài này em nhận ra cần kiểm tra kỹ lỗi chữ tiếng Việt trên hình do AI tạo, đồng thời tôn trọng bản quyền hình ảnh và nguồn tư liệu sử dụng."
+      },
+      {
+        id: 6,
+        code: "Bài 6",
+        title: "An toàn và liêm chính học thuật trong môi trường số",
+        pdf: "bai6.pdf",
+        accent: "from-skypastel/50 to-blossom/35",
+        badgeBg: "bg-skypastel/55",
+        shortDesc: "Sử dụng AI có trách nhiệm, minh bạch và tuân thủ quy định liêm chính tại ULIS.",
+        objective: "Tìm hiểu quy định của ULIS về sử dụng AI, thực hành dùng AI có trách nhiệm trong nhiệm vụ học tập thực tế, phân tích ranh giới đạo đức và xây dựng bộ nguyên tắc cá nhân.",
+        takeaway: "Em tìm hiểu quy định của ULIS về sử dụng AI, phân tích ranh giới đạo đức và xây dựng bộ nguyên tắc cá nhân khi dùng AI trong học tập. Giá trị thực tế là em biết khi nào được dùng AI, dùng đến mức nào và cần minh bạch ra sao, chẳng hạn bằng nhật ký prompt. Bài học rút ra là liêm chính học thuật: hỏi rõ giảng viên, không lệ thuộc công cụ và luôn giữ lập luận độc lập của bản thân."
+      }
+    ];
+
+    // Render 6 Lesson Cards into 2x3 Grid
+    const LESSON_META = {
+      1: { cat: 'data', tags: ['File Explorer', 'Windows'] },
+      2: { cat: 'data', tags: ['Google Scholar', '5 Tiêu chí'] },
+      3: { cat: 'ai', tags: ['ChatGPT', 'Prompt Engineering'] },
+      4: { cat: 'collab', tags: ['Google Drive', 'Trello'] },
+      5: { cat: 'ai', tags: ['Canva', 'AI Sáng tạo'] },
+      6: { cat: 'collab', tags: ['Bản quyền', 'Liêm chính số'] }
+    };
+
+    function renderLessonCards() {
+      const grid = document.getElementById('lesson-cards-grid');
+      grid.innerHTML = lessonsData.map((item) => {
+        const m = LESSON_META[item.id];
+        const odd = item.id % 2 === 1;
+        return `
+        <div
+          onclick="openLessonDetail(${item.id})"
+          data-cat="${m.cat}"
+          class="glass-card project-card rounded-3xl p-6 pt-8 cursor-pointer flex flex-col justify-between relative group"
+        >
+          <span class="washi ${odd ? '' : 'pink'}" aria-hidden="true"></span>
+          <span class="done-badge ${odd ? 'mint' : 'lilac'}">✓ Đã hoàn thành</span>
+
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${item.accent} border border-white flex items-center justify-center font-serif font-bold text-xl text-ink shadow-sm mb-4">
+              0${item.id}
+            </div>
+            <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold ${item.badgeBg} text-ink mb-2">
+              ${item.code}
+            </span>
+            <h3 class="font-serif font-bold text-2xl text-ink leading-snug mb-2.5 group-hover:text-[#634bc9] transition-colors">
+              ${item.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-inksoft leading-relaxed">
+              ${item.shortDesc}
+            </p>
+            <div class="flex flex-wrap gap-2 mt-3.5">
+              ${m.tags.map((t) => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 border border-lavender/60 text-ink">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-lavender/40 flex justify-end">
+            <span class="cta-pdf inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-ink border border-white shadow-sm bg-gradient-to-r from-blossom/80 via-lavender/80 to-skypastel/80">Xem báo cáo PDF →</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function filterLessons(cat, btn) {
+      document.querySelectorAll('.lf-btn').forEach((b) => b.setAttribute('aria-pressed', b === btn));
+      document.querySelectorAll('#lesson-cards-grid > .project-card').forEach((c) => {
+        const ok = cat === 'all' || c.dataset.cat === cat;
+        if (ok) {
+          c.classList.remove('hidden');
+          requestAnimationFrame(() => c.classList.remove('f-out'));
+        } else {
+          c.classList.add('f-out');
+          setTimeout(() => { if (c.classList.contains('f-out')) c.classList.add('hidden'); }, 260);
+        }
+      });
+    }
+
+    // Switch Main SPA Tabs
+    function switchTab(tabName) {
+      document.querySelectorAll('.spa-view').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach((btn) => btn.classList.remove('active'));
+
+      const targetView = document.getElementById(`view-${tabName}`);
+      const targetNav = document.getElementById(`nav-${tabName}`);
+      if (targetView) targetView.classList.add('active');
+      if (targetNav) targetNav.classList.add('active');
+
+      // Reset Projects view to 2x3 grid when clicking "2. Dự án" directly
+      if (tabName === 'projects') {
+        backToProjectsGrid(false);
+      }
+
+      scrollToTop();
+      triggerScrollReveal();
+    }
+
+    // Open Specific Lesson Detail (from Grid Card or Dropdown)
+    function openLessonDetail(lessonId) {
+      const lesson = lessonsData.find((l) => l.id === lessonId);
+      if (!lesson) return;
+
+      // Activate Projects Tab
+      document.querySelectorAll('.spa-view').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach((btn) => btn.classList.remove('active'));
+      document.getElementById('view-projects').classList.add('active');
+      document.getElementById('nav-projects').classList.add('active');
+
+      // Toggle Grid vs Detail
+      document.getElementById('projects-grid-container').classList.add('hidden');
+      document.getElementById('lesson-detail-container').classList.remove('hidden');
+
+      // Populate Content
+      document.getElementById('detail-badge').textContent = `${lesson.code.toUpperCase()} • MINH CHỨNG HỌC TẬP`;
+      document.getElementById('detail-title').textContent = `${lesson.code}: ${lesson.title}`;
+      document.getElementById('detail-objective').textContent = lesson.objective;
+      document.getElementById('detail-takeaway').textContent = lesson.takeaway;
+
+      // Update PDF Iframe & Download Button
+      const pdfFrame = document.getElementById('detail-pdf-frame');
+      const downloadBtn = document.getElementById('detail-download-btn');
+      const pdfLabel = document.getElementById('detail-pdf-label');
+
+      pdfFrame.src = lesson.pdf;
+      downloadBtn.href = lesson.pdf;
+      downloadBtn.setAttribute('download', lesson.pdf);
+      pdfLabel.textContent = `Tệp đính kèm: ${lesson.pdf} (Học phần VNU1001 - Nguyễn Thị Thanh Loan)`;
+
+      // Render Quick Switcher Pills
+      const pillsContainer = document.getElementById('detail-quick-pills');
+      pillsContainer.innerHTML = lessonsData.map((item) => `
+        <button
+          onclick="openLessonDetail(${item.id})"
+          class="px-3 py-1 rounded-full text-xs font-semibold transition ${
+            item.id === lesson.id
+              ? 'bg-gradient-to-r from-lavender to-blossom text-ink shadow-sm'
+              : 'bg-white/80 border border-lavender/50 text-inksoft hover:text-ink'
+          }"
+        >
+          ${item.code}
+        </button>
+      `).join('');
+
+      const nav = document.getElementById('detail-nav');
+      const btn = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-lavender bg-white/85 text-ink hover:bg-lavender/30 transition shadow-sm';
+      const prev = lessonsData.find((l) => l.id === lesson.id - 1);
+      const next = lessonsData.find((l) => l.id === lesson.id + 1);
+      nav.innerHTML = (prev ? `<button onclick="openLessonDetail(${prev.id})" class="${btn}">← Bài trước (${prev.code})</button>` : '<span></span>') +
+        (next ? `<button onclick="openLessonDetail(${next.id})" class="${btn} bg-gradient-to-r from-lavender to-blossom">Bài tiếp theo (${next.code}) →</button>`
+              : `<button onclick="switchTab('summary')" class="${btn} bg-gradient-to-r from-lavender to-blossom">Sang trang 3. Tổng kết →</button>`);
+
+      scrollToTop();
+    }
+
+    // Back to 2x3 Projects Grid
+    function backToProjectsGrid(shouldScroll = true) {
+      document.getElementById('lesson-detail-container').classList.add('hidden');
+      document.getElementById('projects-grid-container').classList.remove('hidden');
+      if (shouldScroll) scrollToTop();
+    }
+
+    // Polaroid Lightbox Controls
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightbox-modal');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Smooth Scroll to Top
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Reading Progress Bar & Back-to-Top Visibility
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('reading-progress').style.width = `${progress}%`;
+
+      const backBtn = document.getElementById('back-to-top');
+      if (scrollTop > 260) {
+        backBtn.classList.remove('opacity-0', 'pointer-events-none');
+        backBtn.classList.add('opacity-100');
+      } else {
+        backBtn.classList.add('opacity-0', 'pointer-events-none');
+        backBtn.classList.remove('opacity-100');
+      }
+
+    });
+
+    // Scroll Reveal Observer (IntersectionObserver + staggered delay)
+    const REVEAL_SEL = '.reveal, .glass-card, .polaroid-card, .grid > .rounded-2xl.shadow-sm';
+    const revealIO = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        el.classList.add('visible');
+        revealIO.unobserve(el);
+        setTimeout(() => el.style.setProperty('--d', '0s'), 1800); // keep hover instant afterwards
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+
+    function triggerScrollReveal() {
+      const pdfWrap = document.getElementById('detail-pdf-frame')?.parentElement;
+      const els = [...document.querySelectorAll(REVEAL_SEL)];
+      if (pdfWrap) els.push(pdfWrap);
+      els.forEach((el) => {
+        if (el.dataset.rv) return;
+        el.dataset.rv = '1';
+        if (!revealIO) { el.classList.add('visible'); return; }
+        el.classList.add('reveal');
+        const sibs = [...el.parentElement.children].filter((c) => c.matches(REVEAL_SEL) || c === pdfWrap);
+        el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 0.09}s`);
+        revealIO.observe(el);
+      });
+    }
+
+    // Gentle Falling Cherry Blossom Petals (Lightweight & Non-intrusive)
+    function initSakuraPetals() {
+      const container = document.getElementById('sakura-container');
+      const petalCount = 18;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'sakura-petal';
+        const size = Math.random() * 8 + 8; // 8px - 16px
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 0.75}px`;
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.animationDuration = `${Math.random() * 10 + 12}s`;
+        petal.style.animationDelay = `${Math.random() * 10}s`;
+        container.appendChild(petal);
+      }
+    }
+
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLessonCards();
+      initSakuraPetals();
+      triggerScrollReveal();
+    });
+
+    // Extra: skill bars, ripple, stars/motes
+    function runBars(){}
+    addEventListener('scroll',runBars);
+    document.addEventListener('click',e=>{const b=e.target.closest('button,.btn-r,a');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),x=document.createElement('span');x.className='ripple';x.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.appendChild(x);setTimeout(()=>x.remove(),600);setTimeout(runBars,200)});
+    (function(){const c=document.getElementById('sakura-container');for(let i=0;i<10;i++){const m=document.createElement('div');m.className='mote';const z=4+Math.random()*6;m.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;bottom:-10px;animation-duration:${18+Math.random()*14}s;animation-delay:${Math.random()*12}s`;c.appendChild(m)}})();
+    document.addEventListener('DOMContentLoaded',()=>setTimeout(runBars,300));
+
+    // Count-up with elastic pop (IntersectionObserver)
+    (function(){
+      const g=document.getElementById('stats-grid'); if(!g) return;
+      const run=()=>g.querySelectorAll('.count').forEach((el,i)=>{
+        const to=+el.dataset.to,suf=el.dataset.suf,pad=+el.dataset.pad,t0=performance.now()+i*150,dur=1300,box=el.parentElement;
+        const tick=n=>{const p=Math.min(Math.max((n-t0)/dur,0),1),v=Math.round(to*(1-Math.pow(1-p,3)));
+          el.textContent=String(v).padStart(pad,'0')+(suf==='+'&&p===1?'+':suf==='%'?'%':'');
+          if(p<1)requestAnimationFrame(tick);else{box.classList.remove('count-pop');void box.offsetWidth;box.classList.add('count-pop');}};
+        requestAnimationFrame(tick);});
+      let done=false;
+      new IntersectionObserver((e,o)=>{if(!done&&e[0].isIntersecting){done=true;run();o.disconnect();}},{threshold:.4}).observe(g);
+    })();
+    // Sparkle cursor
+    (function(){
+      if(matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      const box=document.getElementById('cursor-fx'),cols=['#C6B8FF','#FFC6E7','#6F5CD0'],sh=['✦','✧','•'];let last=0;
+      addEventListener('mousemove',e=>{const n=performance.now();if(n-last<45)return;last=n;
+        const p=document.createElement('span');p.className='spk';p.textContent=sh[Math.random()*3|0];p.style.color=cols[Math.random()*3|0];
+        p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';p.style.setProperty('--dx',(Math.random()*30-15)+'px');p.style.setProperty('--dy',(Math.random()*30+8)+'px');
+        box.appendChild(p);setTimeout(()=>p.remove(),800);if(box.children.length>40)box.firstChild.remove();});
+    })();
+    // Sakura rain + toast
+    function sendSakura(){
+      const box=document.getElementById('rain-fx'),it=['🌸','🌸','💗','🌸','💖'];
+      for(let i=0;i<45;i++){const d=document.createElement('span'),dur=3+Math.random()*3;d.className='rain';d.textContent=it[Math.random()*it.length|0];
+        d.style.left=Math.random()*100+'%';d.style.fontSize=(14+Math.random()*16)+'px';d.style.animationDuration=dur+'s';d.style.animationDelay=Math.random()*1.2+'s';
+        d.style.setProperty('--sx',(Math.random()*160-80)+'px');d.style.setProperty('--rot',(Math.random()*540-270)+'deg');box.appendChild(d);setTimeout(()=>d.remove(),(dur+1.5)*1000);}
+      const t=document.getElementById('toast');t.textContent='Cảm ơn bạn đã ghé thăm hành trình số của Thanh Loan! ✨';t.classList.add('show');
+      clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),4200);
+    }
+
+    // Typing effect for hero subtitle
+    (function(){const el=document.getElementById('typing-sub');if(!el)return;const t=el.dataset.text;
+      if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+      el.textContent='';let i=0;const tick=()=>{el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(tick,38)};setTimeout(tick,700);})();
+
+    // Logo flower: slow continuous spin (~19s/turn), faster on hover (smooth speed easing)
+    (function(){const fl=document.getElementById('logo-flower');if(!fl||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+      const base=360/19,fast=360/7;let ang=0,spd=base,tgt=base,last=performance.now();
+      const btn=fl.closest('button');
+      ['mouseenter','focus'].forEach(e=>btn.addEventListener(e,()=>tgt=fast));
+      ['mouseleave','blur'].forEach(e=>btn.addEventListener(e,()=>tgt=base));
+      (function loop(n){const dt=Math.min((n-last)/1000,.1);last=n;spd+=(tgt-spd)*Math.min(dt*4,1);ang=(ang+spd*dt)%360;fl.style.rotate=ang+'deg';requestAnimationFrame(loop)})(last);})();
+
+    // Toolkit: bars + percentages run in sync when scrolled into view
+    (function(){const box=document.getElementById('toolkit');if(!box)return;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const run=()=>{box.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=b.dataset.w+'%'});
+        box.querySelectorAll('.pct').forEach(p=>{const v=+p.dataset.v;if(rm){p.textContent=v+'%';return}const t0=performance.now(),d=1500;
+          const tk=n=>{const x=Math.min((n-t0)/d,1);p.textContent=Math.round(v*(1-Math.pow(1-x,4)))+'%';if(x<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)})};
+      new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){run();o.disconnect()}},{threshold:.3}).observe(box);})();
+    // Feedback box (local only)
+    function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),4200)}
+    function petalBurst(n){const box=document.getElementById('rain-fx'),it=['🌸','🌸','🌸','💗'];
+      for(let i=0;i<n;i++){const d=document.createElement('span'),dur=2.4+Math.random()*2;d.className='rain';d.textContent=it[Math.random()*it.length|0];
+        d.style.left=(20+Math.random()*60)+'%';d.style.fontSize=(14+Math.random()*12)+'px';d.style.animationDuration=dur+'s';d.style.animationDelay=Math.random()*.6+'s';
+        d.style.setProperty('--sx',(Math.random()*120-60)+'px');d.style.setProperty('--rot',(Math.random()*400-200)+'deg');box.appendChild(d);setTimeout(()=>d.remove(),(dur+1)*1000)}}
+    document.querySelectorAll('.fb-chip').forEach(c=>c.addEventListener('click',()=>{
+      const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);
+      if(on){petalBurst(8);showToast('Em xin chân thành cảm ơn những nhận xét quý báu của Thầy/Cô ạ! 🌸')}}));
+    function submitFeedback(){const txt=document.getElementById('fb-text'),any=document.querySelector('.fb-chip[aria-pressed="true"]');
+      if(!txt.value.trim()&&!any){showToast('Thầy/Cô chọn một nhãn hoặc viết vài dòng giúp em nhé ✨');return}
+      petalBurst(16);showToast('Em xin chân thành cảm ơn những nhận xét quý báu của Thầy/Cô ạ! 🌸');txt.value='';
+      document.querySelectorAll('.fb-chip').forEach(c=>c.setAttribute('aria-pressed','false'))}
+  </script>
+</body>
+</html>
