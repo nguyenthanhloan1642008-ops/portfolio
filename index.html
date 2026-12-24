@@ -1181,7 +1181,7 @@
       const downloadBtn = document.getElementById('detail-download-btn');
       const pdfLabel = document.getElementById('detail-pdf-label');
 
-      pdfFrame.src = lesson.pdf;
+      pdfFrame.src = 'https://google.com' + encodeURIComponent('https://github.io' + lesson.pdf) + '&embedded=true';
       downloadBtn.href = lesson.pdf;
       downloadBtn.setAttribute('download', lesson.pdf);
       pdfLabel.textContent = `Tệp đính kèm: ${lesson.pdf} (Học phần VNU1001 - Nguyễn Thị Thanh Loan)`;
