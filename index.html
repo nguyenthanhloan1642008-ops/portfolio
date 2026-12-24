@@ -1177,14 +1177,22 @@
       document.getElementById('detail-takeaway').textContent = lesson.takeaway;
 
       // Update PDF Iframe & Download Button
-      const pdfFrame = document.getElementById('detail-pdf-frame');
       const downloadBtn = document.getElementById('detail-download-btn');
-      const pdfLabel = document.getElementById('detail-pdf-label');
+const pdfLabel = document.getElementById('detail-pdf-label');
 
-      pdfFrame.src = 'https://google.com' + encodeURIComponent('https://github.io' + lesson.pdf) + '&embedded=true';
-      downloadBtn.href = lesson.pdf;
-      downloadBtn.setAttribute('download', lesson.pdf);
-      pdfLabel.textContent = `Tệp đính kèm: ${lesson.pdf} (Học phần VNU1001 - Nguyễn Thị Thanh Loan)`;
+downloadBtn.href = lesson.pdf;
+downloadBtn.setAttribute('download', lesson.pdf);
+pdfLabel.textContent = `Tệp đính kèm: ${lesson.pdf} (Học phần VNU1001 - Nguyễn Thị Thanh Loan)`;
+
+const oldFrame = document.getElementById('detail-pdf-frame');
+if (oldFrame && oldFrame.parentNode) {
+  const newFrame = document.createElement('iframe');
+  newFrame.id = 'detail-pdf-frame';
+  newFrame.title = 'Trình xem tài liệu PDF';
+  newFrame.className = 'w-full h-[620px] block bg-white';
+  newFrame.src = lesson.pdf + '#view=FitH';
+  oldFrame.parentNode.replaceChild(newFrame, oldFrame);
+}
 
       // Render Quick Switcher Pills
       const pillsContainer = document.getElementById('detail-quick-pills');
